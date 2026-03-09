@@ -1,0 +1,11 @@
+/* bouquet container - center it properly */
+.bouquet{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  justify-content:center;  /* centers stems visually */
+  align-items:flex-end;
+  z-index:100;
+}

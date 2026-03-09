@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Realistic Tulip Bouquet with Grass</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        height: 100vh;
+        background: radial-gradient(circle at top, #0b1d3a, #02010a);
+      }
+
+      /* stars */
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: twinkle 3s infinite alternate;
+      }
+      @keyframes twinkle {
+        from {
+          opacity: 0.2;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* realistic grass */
+      .grass,
+      .grass-small {
+        position: absolute;
+        bottom: 0;
+        border-radius: 50%;
+        transform-origin: bottom;
+        animation: sway 3s ease-in-out infinite alternate;
+      }
+      .grass {
+        width: 2-4px;
+        height: 80px;
+        background: linear-gradient(to top, #0a7a35, #6cff9a);
+      }
+      .grass-small {
+        width: 1-2px;
+        height: 30px;
+        background: linear-gradient(to top, #0c8b3e, #53ff91);
+        opacity: 0.8;
+      }
+      @keyframes sway {
+        from {
+          transform: rotate(-6deg);
+        }
+        to {
+          transform: rotate(6deg);
+        }
+      }
+
+      /* bouquet container */
+      .bouquet {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: flex-end;
+      }
+
+      /* stem */
+      .stem {
+        position: absolute;
+        bottom: 0;
+        width: 6px;
+        background: linear-gradient(to top, #0c5c2b, #37ff9e);
+        border-radius: 3px;
+        transform-origin: bottom;
+        animation: grow 2.5s ease forwards;
+      }
+      @keyframes grow {
+        from {
+          height: 0;
+        }
+        to {
+          height: 200px;
+        }
+      }
+
+      /* leaf */
+      .leaf {
+        position: absolute;
+        width: 25px;
+        height: 110px;
+        background: linear-gradient(120deg, #39ff8a, #1f9e52);
+        border-radius: 100% 0 100% 0;
+        bottom: 40px;
+        left: -8px;
+        transform: rotate(-20deg);
+        box-shadow: inset -4px -4px 10px rgba(0, 0, 0, 0.25);
+      }
+
+      /* tulip flower */
+      .flower {
+        position: absolute;
+        top: -55px;
+        left: -22px;
+        width: 44px;
+        height: 55px;
+      }
+
+      /* petals */
+      .petal {
+        position: absolute;
+        width: 26px;
+        height: 45px;
+        background: linear-gradient(180deg, #ff5f6d, #ff9aa2);
+        border-radius: 50% 50% 40% 40%;
+        box-shadow:
+          inset -3px -4px 6px rgba(0, 0, 0, 0.2),
+          0 0 10px rgba(255, 90, 100, 0.3);
+      }
+      .petal.center {
+        left: 9px;
+        z-index: 3;
+      }
+      .petal.left {
+        left: -3px;
+        transform: rotate(-18deg);
+        z-index: 2;
+      }
+      .petal.right {
+        right: -3px;
+        transform: rotate(18deg);
+        z-index: 2;
+      }
+
+      /* wrapper */
+      .wrapper {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 140px;
+        height: 110px;
+        background: linear-gradient(135deg, #ffd2d2, #ff8c8c);
+        border-radius: 15px 15px 0 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      /* ribbon */
+      .ribbon {
+        position: absolute;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 110px;
+        height: 18px;
+        background: white;
+        border-radius: 5px;
+      }
+      .ribbon:before,
+      .ribbon:after {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 50%;
+        top: -10px;
+      }
+      .ribbon:before {
+        left: -20px;
+      }
+      .ribbon:after {
+        right: -20px;
+      }
+
+      /* hearts */
+      .heart {
+        position: absolute;
+        font-size: 20px;
+        color: #ff7ba6;
+        animation: floatUp linear infinite;
+      }
+      @keyframes floatUp {
+        from {
+          transform: translateY(0) scale(0.5);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-650px) scale(1.6);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      /* stars */
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * window.innerWidth + "px";
+        star.style.top = Math.random() * window.innerHeight + "px";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        document.body.appendChild(star);
+      }
+
+      /* realistic grass */
+      for (let i = 0; i < 60; i++) {
+        const g = document.createElement("div");
+        g.className = "grass";
+        g.style.height = 60 + Math.random() * 60 + "px";
+        g.style.left = Math.random() * window.innerWidth + "px";
+        g.style.transform = `rotate(${Math.random() * 12 - 6}deg)`;
+        g.style.background = `linear-gradient(to top, #0a7a35, #${(Math.floor(Math.random() * 50) + 150).toString(16)}ff9a)`;
+        document.body.appendChild(g);
+      }
+      for (let i = 0; i < 100; i++) {
+        const gs = document.createElement("div");
+        gs.className = "grass-small";
+        gs.style.height = 20 + Math.random() * 40 + "px";
+        gs.style.left = Math.random() * window.innerWidth + "px";
+        gs.style.transform = `rotate(${Math.random() * 12 - 6}deg)`;
+        gs.style.background = `linear-gradient(to top, #0c8b3e, #53ff91)`;
+        document.body.appendChild(gs);
+      }
+
+      /* bouquet */
+      function createBouquet() {
+        const container = document.createElement("div");
+        container.className = "bouquet";
+
+        for (let i = 0; i < 5; i++) {
+          const stem = document.createElement("div");
+          stem.className = "stem";
+          stem.style.height = 180 + Math.random() * 30 + "px";
+          stem.style.transform = `rotate(${(i - 2) * 10 + (Math.random() * 6 - 3)}deg)`;
+
+          const leaf = document.createElement("div");
+          leaf.className = "leaf";
+          stem.appendChild(leaf);
+
+          const flower = document.createElement("div");
+          flower.className = "flower";
+
+          const left = document.createElement("div");
+          left.className = "petal left";
+          const center = document.createElement("div");
+          center.className = "petal center";
+          const right = document.createElement("div");
+          right.className = "petal right";
+
+          flower.appendChild(left);
+          flower.appendChild(center);
+          flower.appendChild(right);
+
+          stem.appendChild(flower);
+          container.appendChild(stem);
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "wrapper";
+        container.appendChild(wrapper);
+
+        const ribbon = document.createElement("div");
+        ribbon.className = "ribbon";
+        container.appendChild(ribbon);
+
+        document.body.appendChild(container);
+      }
+      createBouquet();
+
+      /* hearts */
+      function heart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤";
+        h.style.left = Math.random() * window.innerWidth + "px";
+        h.style.bottom = "-20px";
+        h.style.animationDuration = 4 + Math.random() * 4 + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+      }
+      setInterval(heart, 500);
+    </script>
+  </body>
+</html>
